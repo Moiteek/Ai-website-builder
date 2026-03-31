@@ -1,0 +1,43 @@
+services:
+  # Web Service
+  - type: web
+    name: ai-website-builder
+    env: node
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    healthCheckPath: /api/health
+    autoDeploy: true
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: BASE_DOMAIN
+        sync: false
+
+  # MongoDB (if using Render's managed database)
+  - type: pserv
+    name: mongodb
+    image: mongo:5.0
+    plan: free
+    envVars:
+      - key: MONGO_INITDB_ROOT_USERNAME
+        sync: false
+      - key: MONGO_INITDB_ROOT_PASSWORD
+        sync: false
+    disks:
+      - name: data
+        mountPath: /data/db
+
+# Databases (alternative to pserv)
+databases:
+  - name: mongodb
+    plan: free
+    databaseName: ai_website_builder
+    ipAllowList: []
+    version: "6.0"

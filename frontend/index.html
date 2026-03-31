@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Website Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-robot"></i>
+                <span>AI Website Builder</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#about" class="nav-link">About</a>
+                <div id="auth-buttons">
+                    <button class="btn btn-outline" onclick="showLogin()">Login</button>
+                    <button class="btn btn-primary" onclick="showSignup()">Sign Up</button>
+                </div>
+                <div id="user-menu" style="display: none;">
+                    <span id="user-name"></span>
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Build Amazing Websites with AI</h1>
+                <p>Create professional websites in minutes with our AI-powered builder</p>
+                <button class="btn btn-primary btn-large" onclick="showSignup()">Get Started</button>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="container">
+                <h2>Powerful Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-magic"></i>
+                        <h3>AI-Powered Design</h3>
+                        <p>Let AI create beautiful designs tailored to your needs</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-code"></i>
+                        <h3>Code Generation</h3>
+                        <p>Generate clean, optimized HTML, CSS, and JavaScript</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Responsive Design</h3>
+                        <p>Websites that look great on all devices</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login-modal')">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" onclick="showSignup()">Sign up</a></p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signup-modal')">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Name</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+            <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Dashboard (Hidden by default) -->
+    <div id="dashboard" style="display: none;">
+        <!-- Dashboard Sidebar -->
+        <div class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span id="dashboard-user-name">John Doe</span>
+                        <span id="dashboard-user-email">john@example.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-page="overview">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="create">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Create Website</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="my-websites">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-folder-open"></i>
+                            <span>My Websites</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="settings">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-outline btn-block" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Dashboard Main Content -->
+        <div class="dashboard-main">
+            <!-- Overview Page -->
+            <div id="overview-page" class="dashboard-page active">
+                <div class="page-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back! Here's what's happening with your websites.</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-websites">0</h3>
+                            <p>Total Websites</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-views">0</h3>
+                            <p>Total Views</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-visitors">0</h3>
+                            <p>Total Visitors</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="published-sites">0</h3>
+                            <p>Published Sites</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h2>Recent Activity</h2>
+                    <div id="recent-websites" class="recent-list">
+                        <!-- Recent websites will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Website Page -->
+            <div id="create-page" class="dashboard-page">
+                <div class="page-header">
+                    <h1>Create New Website</h1>
+                    <p>Start building your professional website with AI assistance</p>
+                </div>
+                
+                <div class="create-form-container">
+                    <form id="create-website-form" class="create-form">
+                        <div class="form-section">
+                            <h3>Basic Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="business-name">Business Name *</label>
+                                    <input type="text" id="business-name" name="businessName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="business-type">Business Type *</label>
+                                    <select id="business-type" name="businessType" required>
+                                        <option value="">Select Business Type</option>
+                                        <option value="Restaurant">Restaurant</option>
+                                        <option value="Retail">Retail</option>
+                                        <option value="Healthcare">Healthcare</option>
+                                        <option value="Technology">Technology</option>
+                                        <option value="Education">Education</option>
+                                        <option value="Finance">Finance</option>
+                                        <option value="Real Estate">Real Estate</option>
+                                        <option value="Consulting">Consulting</option>
+                                        <option value="Manufacturing">Manufacturing</option>
+                                        <option value="Entertainment">Entertainment</option>
+                                        <option value="Travel">Travel</option>
+                                        <option value="Fashion">Fashion</option>
+                                        <option value="Sports">Sports</option>
+                                        <option value="Media">Media</option>
+                                        <option value="Non-Profit">Non-Profit</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="location">Location *</label>
+                                    <input type="text" id="location" name="location" required 
+                                           placeholder="e.g., New York, NY">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone-number">Phone Number *</label>
+                                    <input type="tel" id="phone-number" name="phoneNumber" required 
+                                           placeholder="e.g., (555) 123-4567">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="services">Services *</label>
+                                <div class="services-input-container">
+                                    <div class="services-header">
+                                        <input type="text" id="services-input" placeholder="Add a service and press Enter">
+                                        <button type="button" class="btn-ai-assist" onclick="generateAIServices()" title="Generate services with AI">
+                                            <i class="fas fa-magic"></i>
+                                        </button>
+                                    </div>
+                                    <div id="services-list" class="services-list"></div>
+                                    <input type="hidden" id="services" name="services" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Description *</label>
+                                <div class="ai-assist-container">
+                                    <textarea id="description" name="description" rows="4" required 
+                                        placeholder="Describe your business and what you want to achieve with your website..."></textarea>
+                                    <button type="button" class="btn-ai-assist" onclick="generateAIDescription()" title="Generate with AI">
+                                        <i class="fas fa-magic"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Design Preferences</h3>
+                            <div class="template-selection">
+                                <label for="template">Choose Template</label>
+                                <div class="template-grid" id="template-grid">
+                                    <!-- Templates will be loaded here -->
+                                </div>
+                                <select id="template" name="template" style="display: none;">
+                                    <option value="modern">Modern</option>
+                                    <option value="creative">Creative</option>
+                                    <option value="minimal">Minimal</option>
+                                    <option value="corporate">Corporate</option>
+                                    <option value="restaurant">Restaurant</option>
+                                    <option value="ecommerce">E-commerce</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="education">Education</option>
+                                    <option value="realestate">Real Estate</option>
+                                    <option value="photography">Photography</option>
+                                    <option value="consulting">Consulting</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="primary-color">Primary Color</label>
+                                    <input type="color" id="primary-color" name="primaryColor" value="#4a90e2">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Features</h3>
+                            <div class="features-grid">
+                                <label class="feature-item">
+                                    <input type="checkbox" name="features" value="contact-form">
+                                    <span>Contact Form</span>
+                                </label>
+                                <label class="feature-item">
+                                    <input type="checkbox" name="features" value="gallery">
+                                    <span>Image Gallery</span>
+                                </label>
+                                <label class="feature-item">
+                                    <input type="checkbox" name="features" value="blog">
+                                    <span>Blog</span>
+                                </label>
+                                <label class="feature-item">
+                                    <input type="checkbox" name="features" value="ecommerce">
+                                    <span>E-commerce</span>
+                                </label>
+                                <label class="feature-item">
+                                    <input type="checkbox" name="features" value="booking">
+                                    <span>Booking System</span>
+                                </label>
+                                <label class="feature-item">
+                                    <input type="checkbox" name="features" value="social-media">
+                                    <span>Social Media Integration</span>
+                                </label>
+                                <label class="feature-item">
+                                    <input type="checkbox" name="features" value="analytics">
+                                    <span>Analytics</span>
+                                </label>
+                                <label class="feature-item">
+                                    <input type="checkbox" name="features" value="seo-optimization">
+                                    <span>SEO Optimization</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-magic"></i>
+                                Create Website
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Websites Page -->
+            <div id="my-websites-page" class="dashboard-page">
+                <div class="page-header">
+                    <h1>My Websites</h1>
+                    <p>Manage and monitor all your websites</p>
+                </div>
+                
+                <div class="websites-toolbar">
+                    <div class="toolbar-left">
+                        <select id="filter-status" class="form-control">
+                            <option value="">All Status</option>
+                            <option value="draft">Draft</option>
+                            <option value="generating">Generating</option>
+                            <option value="ready">Ready</option>
+                            <option value="published">Published</option>
+                            <option value="archived">Archived</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-right">
+                        <button class="btn btn-primary" onclick="showCreatePage()">
+                            <i class="fas fa-plus"></i>
+                            New Website
+                        </button>
+                    </div>
+                </div>
+
+                <div id="websites-grid" class="websites-grid">
+                    <!-- Websites will be loaded here -->
+                </div>
+
+                <div id="no-websites" class="empty-state" style="display: none;">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>No websites yet</h3>
+                    <p>Create your first website to get started</p>
+                    <button class="btn btn-primary" onclick="showCreatePage()">
+                        <i class="fas fa-plus"></i>
+                        Create Website
+                    </button>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="dashboard-page">
+                <div class="page-header">
+                    <h1>Settings</h1>
+                    <p>Manage your account and preferences</p>
+                </div>
+                
+                <div class="settings-container">
+                    <div class="settings-section">
+                        <h3>Profile Information</h3>
+                        <form id="profile-form" class="settings-form">
+                            <div class="form-group">
+                                <label for="profile-name">Name</label>
+                                <input type="text" id="profile-name" name="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-email">Email</label>
+                                <input type="email" id="profile-email" name="email" readonly>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Change Password</h3>
+                        <form id="password-form" class="settings-form">
+                            <div class="form-group">
+                                <label for="current-password">Current Password</label>
+                                <input type="password" id="current-password" name="currentPassword">
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">New Password</label>
+                                <input type="password" id="new-password" name="newPassword">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">Confirm New Password</label>
+                                <input type="password" id="confirm-password" name="confirmPassword">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Change Password</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Account Actions</h3>
+                        <div class="account-actions">
+                            <button class="btn btn-outline" onclick="exportData()">
+                                <i class="fas fa-download"></i>
+                                Export My Data
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteAccount()">
+                                <i class="fas fa-trash"></i>
+                                Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

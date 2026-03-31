@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Editor - AI Website Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/editor.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Editor Header -->
+    <header class="editor-header">
+        <div class="editor-nav">
+            <div class="editor-logo">
+                <i class="fas fa-robot"></i>
+                <span>AI Website Builder</span>
+            </div>
+            <div class="editor-actions">
+                <button class="btn btn-outline" onclick="previewWebsite()">
+                    <i class="fas fa-eye"></i> Preview
+                </button>
+                <button class="btn btn-outline" onclick="revertChanges()">
+                    <i class="fas fa-undo"></i> Revert
+                </button>
+                <button class="btn btn-primary" onclick="saveWebsite()">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <button class="btn btn-success" onclick="publishWebsite()">
+                    <i class="fas fa-rocket"></i> Publish
+                </button>
+                <button class="btn btn-outline" onclick="closeEditor()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Editor Interface -->
+    <div class="editor-container">
+        <!-- Sidebar Tools -->
+        <aside class="editor-sidebar">
+            <div class="sidebar-header">
+                <h3>Editing Tools</h3>
+            </div>
+            
+            <!-- Tool Categories -->
+            <div class="tool-categories">
+                <div class="tool-category active" data-category="content">
+                    <i class="fas fa-text"></i>
+                    <span>Content</span>
+                </div>
+                <div class="tool-category" data-category="style">
+                    <i class="fas fa-palette"></i>
+                    <span>Style</span>
+                </div>
+                <div class="tool-category" data-category="media">
+                    <i class="fas fa-images"></i>
+                    <span>Media</span>
+                </div>
+                <div class="tool-category" data-category="layout">
+                    <i class="fas fa-th-large"></i>
+                    <span>Layout</span>
+                </div>
+                <div class="tool-category" data-category="seo">
+                    <i class="fas fa-search"></i>
+                    <span>SEO</span>
+                </div>
+            </div>
+
+            <!-- Tool Panels -->
+            <div class="tool-panels">
+                <!-- Content Panel -->
+                <div class="tool-panel active" id="content-panel">
+                    <div class="panel-section">
+                        <h4>Hero Section</h4>
+                        <div class="form-group">
+                            <label>Headline</label>
+                            <input type="text" id="hero-headline" placeholder="Enter headline">
+                        </div>
+                        <div class="form-group">
+                            <label>Subtitle</label>
+                            <input type="text" id="hero-subtitle" placeholder="Enter subtitle">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="hero-description" rows="3" placeholder="Enter description"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h4>About Section</h4>
+                        <div class="form-group">
+                            <label>Heading</label>
+                            <input type="text" id="about-heading" placeholder="Enter heading">
+                        </div>
+                        <div class="form-group">
+                            <label>Main Content</label>
+                            <textarea id="about-content" rows="4" placeholder="Enter about content"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Mission</label>
+                            <input type="text" id="about-mission" placeholder="Enter mission statement">
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h4>Contact Section</h4>
+                        <div class="form-group">
+                            <label>Heading</label>
+                            <input type="text" id="contact-heading" placeholder="Enter heading">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="contact-description" rows="2" placeholder="Enter contact description"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Style Panel -->
+                <div class="tool-panel" id="style-panel">
+                    <div class="panel-section">
+                        <h4>Colors</h4>
+                        <div class="color-group">
+                            <label>Primary Color</label>
+                            <div class="color-input">
+                                <input type="color" id="primary-color" value="#2563eb">
+                                <input type="text" id="primary-color-text" value="#2563eb">
+                            </div>
+                        </div>
+                        <div class="color-group">
+                            <label>Secondary Color</label>
+                            <div class="color-input">
+                                <input type="color" id="secondary-color" value="#f8fafc">
+                                <input type="text" id="secondary-color-text" value="#f8fafc">
+                            </div>
+                        </div>
+                        <div class="color-group">
+                            <label>Accent Color</label>
+                            <div class="color-input">
+                                <input type="color" id="accent-color" value="#10b981">
+                                <input type="text" id="accent-color-text" value="#10b981">
+                            </div>
+                        </div>
+                        <div class="color-group">
+                            <label>Text Color</label>
+                            <div class="color-input">
+                                <input type="color" id="text-color" value="#1e293b">
+                                <input type="text" id="text-color-text" value="#1e293b">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h4>Typography</h4>
+                        <div class="form-group">
+                            <label>Heading Font</label>
+                            <select id="heading-font">
+                                <option value="Inter, sans-serif">Inter</option>
+                                <option value="Roboto, sans-serif">Roboto</option>
+                                <option value="Poppins, sans-serif">Poppins</option>
+                                <option value="Montserrat, sans-serif">Montserrat</option>
+                                <option value="Playfair Display, serif">Playfair Display</option>
+                                <option value="Georgia, serif">Georgia</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Body Font</label>
+                            <select id="body-font">
+                                <option value="Inter, sans-serif">Inter</option>
+                                <option value="Roboto, sans-serif">Roboto</option>
+                                <option value="Poppins, sans-serif">Poppins</option>
+                                <option value="Open Sans, sans-serif">Open Sans</option>
+                                <option value="Lato, sans-serif">Lato</option>
+                                <option value="system-ui, sans-serif">System UI</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Media Panel -->
+                <div class="tool-panel" id="media-panel">
+                    <div class="panel-section">
+                        <h4>Logo</h4>
+                        <div class="logo-upload">
+                            <div class="upload-area" id="logo-upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload logo</p>
+                                <small>PNG, JPG up to 2MB</small>
+                            </div>
+                            <input type="file" id="logo-input" accept="image/*" style="display: none;">
+                            <div class="logo-preview" id="logo-preview" style="display: none;">
+                                <img id="logo-image" src="" alt="Logo">
+                                <button class="btn-remove" onclick="removeLogo()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h4>Hero Image</h4>
+                        <div class="image-upload">
+                            <div class="upload-area" id="hero-image-upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload hero image</p>
+                                <small>PNG, JPG up to 5MB</small>
+                            </div>
+                            <input type="file" id="hero-image-input" accept="image/*" style="display: none;">
+                            <div class="image-preview" id="hero-image-preview" style="display: none;">
+                                <img id="hero-image" src="" alt="Hero">
+                                <button class="btn-remove" onclick="removeHeroImage()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h4>Gallery Images</h4>
+                        <div class="gallery-upload">
+                            <div class="upload-area" id="gallery-upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload gallery images</p>
+                                <small>PNG, JPG up to 5MB each</small>
+                            </div>
+                            <input type="file" id="gallery-input" accept="image/*" multiple style="display: none;">
+                            <div class="gallery-grid" id="gallery-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layout Panel -->
+                <div class="tool-panel" id="layout-panel">
+                    <div class="panel-section">
+                        <h4>Header Layout</h4>
+                        <div class="layout-options">
+                            <label class="layout-option">
+                                <input type="radio" name="header-layout" value="center" checked>
+                                <span>Center</span>
+                            </label>
+                            <label class="layout-option">
+                                <input type="radio" name="header-layout" value="left">
+                                <span>Left</span>
+                            </label>
+                            <label class="layout-option">
+                                <input type="radio" name="header-layout" value="right">
+                                <span>Right</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h4>Section Spacing</h4>
+                        <div class="form-group">
+                            <label>Section Padding</label>
+                            <input type="range" id="section-padding" min="40" max="120" value="80">
+                            <span id="padding-value">80px</span>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <h4>Button Style</h4>
+                        <div class="layout-options">
+                            <label class="layout-option">
+                                <input type="radio" name="button-style" value="rounded" checked>
+                                <span>Rounded</span>
+                            </label>
+                            <label class="layout-option">
+                                <input type="radio" name="button-style" value="square">
+                                <span>Square</span>
+                            </label>
+                            <label class="layout-option">
+                                <input type="radio" name="button-style" value="pill">
+                                <span>Pill</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO Panel -->
+                <div class="tool-panel" id="seo-panel">
+                    <div class="panel-section">
+                        <h4>SEO Settings</h4>
+                        <div class="form-group">
+                            <label>Page Title</label>
+                            <input type="text" id="seo-title" placeholder="Enter page title">
+                        </div>
+                        <div class="form-group">
+                            <label>Meta Description</label>
+                            <textarea id="seo-description" rows="3" placeholder="Enter meta description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Keywords</label>
+                            <input type="text" id="seo-keywords" placeholder="Enter keywords (comma separated)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Editor Area -->
+        <main class="editor-main">
+            <div class="editor-toolbar">
+                <div class="toolbar-section">
+                    <select id="device-selector">
+                        <option value="desktop">Desktop</option>
+                        <option value="tablet">Tablet</option>
+                        <option value="mobile">Mobile</option>
+                    </select>
+                </div>
+                <div class="toolbar-section">
+                    <button class="btn btn-sm" onclick="toggleEditMode()">
+                        <i class="fas fa-edit"></i> Edit Mode
+                    </button>
+                    <button class="btn btn-sm" onclick="togglePreview()">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                </div>
+            </div>
+
+            <!-- Website Preview -->
+            <div class="editor-preview" id="editor-preview">
+                <div class="preview-frame" id="preview-frame">
+                    <!-- Website content will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Saving...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/editor.js"></script>
+</body>
+</html>
